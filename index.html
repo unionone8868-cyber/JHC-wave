@@ -4,206 +4,264 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JHC WAVE 홈페이지</title>
-<meta name="claude:search" content="현대무용단 김정훈 컨템포러리 웨이브(JH C-Wave)의 홈페이지 시안입니다. 최신작 오독 Misreading의 안무의도, 레퍼토리 연표, 예술감독 약력, 연락처를 흑백 무대 사진과 굵은 타이포그래피로 보여줍니다. 어둡고 무게감 있는 갤러리풍 무용단 웹사이트입니다.">
+<meta name="claude:search" content="현대무용단 김정훈 컨템포러리 웨이브(JH C-Wave)의 홈페이지 시안입니다. 전체 화면 무대 영상으로 시작해, 스크롤하면 흐린 문장이 차례로 또렷해지는 소개, 최신작 오독 Misreading, 레퍼토리 목록, 예술감독 약력, 연락처로 이어집니다. 검정 바탕에 은빛 곡선과 굵은 타이포그래피를 쓴 엔터테인먼트 레이블풍 웹사이트입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0a0a;--ink:#ededea;--mute:#9a9a96;--line:#2a2a28;--paper:#f2f2ef;--red:#d0021b;--silver:linear-gradient(90deg,#3a3a3a,#d9d9d6 45%,#6b6b6b)}
+:root{color-scheme:dark;--bg:#050505;--ink:#f0f0ed;--mute:#7c7c78;--dim:#3a3a38;--line:#1f1f1e;--red:#d0021b}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-h2{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0}
-.lab{font-size:14px;color:var(--mute);font-weight:400}
-.sec{padding-block:clamp(64px,9vw,140px);border-bottom:1px solid var(--line)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px)}
-@media(max-width:820px){.split{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(6vw,20px)}
+.big{font-weight:900;font-size:clamp(56px,11vw,152px);line-height:.92;letter-spacing:-.03em;margin:0}
+.rv{transition:color 1s ease,opacity 1s ease,filter 1s ease,transform 1s ease}
+.js .rv:not(.on){color:var(--dim);filter:blur(2px);transform:translateY(14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv:not(.on){color:inherit;filter:none;transform:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background:rgba(10,10,10,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.mark{display:flex;align-items:center;padding:8px 0}
-.mark img{height:40px;width:auto}
-nav{display:flex;gap:clamp(14px,2.4vw,36px);font-size:15px;font-weight:400;overflow-x:auto}
-nav a{color:var(--mute);padding:10px 0;flex:none}nav a:hover,nav a:focus-visible{color:var(--ink)}
-@media(max-width:640px){nav a:not(.k){display:none}}
+.wavebg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+.wavebg path{fill:none;stroke-width:1}
+main,footer{position:relative;z-index:1}
 </style>
-<header>
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="JHC WAVE 홈"><img src="img/logo-mark.png" alt="JHC WAVE"></a>
-    <nav>
-      <a href="#now" class="k">최신작</a><a href="#works" class="k">작품</a><a href="#director">예술감독</a><a href="#about">소개</a><a href="#contact" class="k">문의</a>
-    </nav>
-  </div>
-</header>
+<svg class="wavebg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="sv" x1="0" x2="1"><stop offset="0" stop-color="#555" stop-opacity="0"/><stop offset=".5" stop-color="#cfcfcb"/><stop offset="1" stop-color="#555" stop-opacity="0"/></linearGradient></defs>
+  <path d="M-40 760 C 380 700, 620 180, 1480 120" stroke="url(#sv)"/>
+  <path d="M-40 800 C 420 720, 700 260, 1480 200" stroke="url(#sv)" opacity=".4"/>
+</svg>
 
 <style>
-.hero{position:relative;min-height:min(92vh,880px);display:flex;align-items:flex-end;background:#000 url(img/misreading.jpg) 30% center/cover;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.96) 0,rgba(10,10,10,.35) 55%,rgba(10,10,10,.1) 100%)}
-.hero .wrap{position:relative;width:100%;padding-block:clamp(40px,6vw,88px)}
-.hero .tag{display:inline-block;font-size:14px;font-weight:500;border:1px solid #6b6b6b;padding:6px 14px;margin-bottom:24px}
-.hero h1{margin:0;font-weight:900;font-size:clamp(56px,10vw,144px);line-height:.95;letter-spacing:-.02em}
-.hero h1 span{display:block;font-weight:300;font-size:.42em;letter-spacing:0;color:#d9d9d6;margin-top:12px}
-.hero .row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:32px;border-top:1px solid #4a4a48;padding-top:22px}
-.hero .row p{margin:0;font-family:'Noto Serif KR',serif;font-size:clamp(17px,1.6vw,21px);color:#e5e5e1;max-width:30em}
-.hero .row a{font-size:15px;font-weight:500;border-bottom:1px solid var(--ink);padding:10px 0}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px max(6vw,20px);mix-blend-mode:difference}
+.top img{height:42px;width:auto}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:7px}
+.burger i{display:block;width:30px;height:2px;background:#fff;transition:transform .4s}
+.menu-open .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.menu-open .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+.nav{position:fixed;inset:0;z-index:15;background:#050505;display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,20px);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.menu-open .nav{opacity:1;visibility:visible}
+.nav a{font-weight:900;font-size:clamp(40px,8vw,96px);line-height:1.15;letter-spacing:-.02em;color:var(--dim);transition:color .3s;width:max-content;max-width:100%}
+.nav a:hover,.nav a:focus-visible{color:var(--ink)}
+.nav a small{font-weight:400;font-size:16px;letter-spacing:0;margin-left:16px;color:var(--mute)}
+.nav p{margin:48px 0 0;color:var(--mute);font-size:14px}
 </style>
-<section class="hero" id="top" role="img" aria-label="〈오독 Misreading〉 공연 장면, 흑백 사진">
+<header class="top">
+  <a href="#top" aria-label="JHC WAVE 처음으로"><img src="img/logo-mark.png" alt="JHC WAVE"></a>
+  <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+<nav class="nav" id="nav">
+  <a href="#about">ABOUT<small>소개</small></a>
+  <a href="#now">MISREADING<small>최신작</small></a>
+  <a href="#works">WORKS<small>작품</small></a>
+  <a href="#director">DIRECTOR<small>예술감독</small></a>
+  <a href="#contact">CONTACT<small>문의</small></a>
+  <p>One begins. Together, we WAVE.</p>
+</nav>
+
+<main>
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.hero .sl{position:absolute;inset:0;background:center/cover;opacity:0;transform:scale(1.12);transition:opacity 2s ease}
+.hero .sl.on{opacity:.75;animation:kb 9s linear forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050505 0,rgba(5,5,5,0) 45%),linear-gradient(180deg,rgba(5,5,5,.6) 0,rgba(5,5,5,0) 25%)}
+.hero .cap{position:absolute;z-index:2;left:max(6vw,20px);right:max(6vw,20px);bottom:clamp(36px,7vh,72px);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero .cap p{margin:0;font-size:14px;color:#c9c9c5}
+.hero .cap b{display:block;font-weight:900;font-size:clamp(34px,5vw,64px);line-height:1;color:#fff;margin-top:8px;letter-spacing:-.02em}
+.hero .cue{font-size:13px;color:#c9c9c5;display:flex;align-items:center;gap:12px}
+.hero .cue::after{content:"";width:1px;height:48px;background:linear-gradient(#fff,transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(8px);opacity:.4}}
+</style>
+<section class="hero" id="top" aria-label="무대 영상">
+  <div id="slides"></div>
+  <div class="cap">
+    <p>2026 대한민국무용대상 결선진출작<b>오독 Misreading</b></p>
+    <span class="cue">Scroll</span>
+  </div>
+</section>
+
+<style>
+.about{padding:clamp(96px,16vw,200px) 0 clamp(64px,10vw,140px)}
+.tabs{display:flex;gap:clamp(16px,3vw,36px);flex-wrap:wrap;margin:clamp(24px,3vw,40px) 0 clamp(56px,8vw,120px)}
+.tabs button{font-weight:700;font-size:clamp(18px,2vw,24px);color:var(--dim);padding:6px 0;transition:color .3s}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button:focus-visible{outline:1px solid var(--mute);outline-offset:6px}
+.st{display:grid;gap:clamp(56px,7vw,96px);max-width:760px;margin-left:clamp(0px,8vw,120px)}
+.st h3{margin:0 0 14px;font-weight:700;font-size:clamp(19px,1.8vw,22px)}
+.st p{margin:0;font-size:clamp(16px,1.4vw,18px)}
+.panel[hidden]{display:none}
+</style>
+<section class="about" id="about">
   <div class="wrap">
-    <span class="tag">2026 대한민국무용대상 결선진출작</span>
-    <h1>오독<span>Misreading</span></h1>
-    <div class="row">
-      <p>우리는 본 것을 믿는다.<br>그러나 보는 순간, 이미 해석은 시작된다.</p>
-      <a href="#now">작품 보기</a>
+    <h2 class="big rv">ABOUT</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t1" aria-selected="true" aria-controls="p1">INTRODUCTION</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2">PHILOSOPHY</button>
+    </div>
+    <div class="panel st" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="rv"><h3>JHC WAVE는 현대무용단입니다.</h3><p>김정훈 컨템포러리 웨이브(JH C-Wave)는 안무가 김정훈이 이끄는 현대무용단으로,<br>〈칸〉(2019)부터 〈오독 Misreading〉(2026)까지 몸의 언어로 지금을 기록해 왔습니다.</p></div>
+      <div class="rv"><h3>한 사람에서 시작해, 함께 물결이 됩니다.</h3><p>One begins. Together, we WAVE.<br>하나의 움직임이 다른 몸으로 번지고, 무대 위의 집단이 하나의 흐름이 되는 순간을 만듭니다.</p></div>
+      <div class="rv"><h3>보는 것 너머를 묻습니다.</h3><p>익숙한 장면을 낯설게 뒤집고, 관객의 시선까지 작품 안으로 끌어들이는 무대.<br>2026 대한민국무용대상 결선에 진출했습니다.</p></div>
+    </div>
+    <div class="panel st" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="rv on"><h3>절제</h3><p>화려한 기교보다 정확한 움직임. 덜어낼수록 남는 몸의 무게를 믿습니다.</p></div>
+      <div class="rv on"><h3>대비</h3><p>빛과 어둠, 개인과 집단, 질서와 혼란. 그 경계에서 장면이 태어납니다.</p></div>
+      <div class="rv on"><h3>기록</h3><p>모든 작품은 하나의 아카이브입니다. 무대에 오른 시간을 남기고 이어갑니다.</p></div>
     </div>
   </div>
 </section>
 
 <style>
-.now .intent{font-family:'Noto Serif KR',serif;font-size:clamp(19px,1.9vw,24px);line-height:1.85;margin:0 0 48px}
-.now .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;color:#cfcfcb}
-.now .body p{margin:0}
-.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:64px}
-.tri div{background:#141413;padding:clamp(20px,2.4vw,32px)}
-.tri b{display:block;font-weight:900;font-size:clamp(20px,2vw,26px);margin-bottom:10px}
+.now{padding:clamp(64px,10vw,140px) 0;border-top:1px solid var(--line)}
+.now .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.now .head p{margin:0;color:var(--mute);font-size:14px}
+.now .ph{margin:clamp(40px,6vw,80px) 0;aspect-ratio:16/8;background:#000 url(img/misreading.jpg) 30% 60%/cover}
+.lines{max-width:820px;margin-left:auto}
+.lines p{margin:0 0 6px;font-family:'Noto Serif KR',serif;font-size:clamp(19px,2vw,26px);line-height:1.75}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(56px,8vw,110px);border-top:1px solid var(--dim);padding-top:28px}
+.tri b{display:block;font-weight:900;font-size:clamp(20px,2.2vw,28px);margin-bottom:8px}
 .tri div:last-child b{color:var(--red)}
-.tri span{color:#cfcfcb}
-.pics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:2px}
-.pics div{background:#000 center/cover;aspect-ratio:3/4}
-.pics div:first-child{aspect-ratio:auto;background-position:30% 70%}
-@media(max-width:820px){.now .body,.tri{grid-template-columns:1fr}.pics{grid-template-columns:1fr 1fr}.pics div:first-child{grid-column:span 2;aspect-ratio:16/10}}
+.tri span{color:#bdbdb8}
+@media(max-width:720px){.tri{grid-template-columns:1fr}.now .ph{aspect-ratio:4/3}}
 </style>
-<section class="sec now" id="now">
-  <div class="wrap split">
-    <div><h2>오독<br>Misreading</h2><p class="lab">최신작 · 2026. 12</p></div>
-    <div>
-      <p class="intent">하나의 장면이 수없이 다른 의미로 변하는 순간. 익숙한 움직임은 낯설어지고, 평범한 행동은 위협이 되며, 질서는 순식간에 혼란으로 뒤집힌다. 결국 오독은 ‘잘못 읽는 것’이 아니라, 우리가 세계를 이해하는 방식 그 자체일지도 모른다.</p>
-      <div class="body">
-        <p>한 사람이 움직이고, 누군가 그것을 따라한다. 그러자 같은 움직임은 전혀 다른 행동처럼 번져간다. 질서는 만들어지는 동시에 무너지고, 하나의 행동은 수십 개의 의미로 증식한다.</p>
-        <p>관객은 계속해서 다음 장면을 예측하지만, 익숙한 이미지들은 예상과 다른 방향으로 흘러간다. 〈오독 Misreading〉은 그 불확실한 순간을 유쾌하고 불편하게 뒤집으며, 관객의 시선까지 작품 안으로 끌어들인다.</p>
+<section class="now" id="now">
+  <div class="wrap">
+    <div class="head"><h2 class="big rv">MIS<br>READING</h2><p class="rv">최신작 · 오독 · 2026. 12</p></div>
+    <div class="ph" role="img" aria-label="〈오독 Misreading〉 공연 장면"></div>
+    <div class="lines">
+      <p class="rv">우리는 본 것을 믿는다.</p>
+      <p class="rv">그러나 보는 순간, 이미 해석은 시작된다.</p>
+      <p class="rv">익숙한 움직임은 낯설어지고, 평범한 행동은 위협이 되며,</p>
+      <p class="rv">질서는 순식간에 혼란으로 뒤집힌다.</p>
+      <p class="rv">결국 오독은 ‘잘못 읽는 것’이 아니라,</p>
+      <p class="rv">우리가 세계를 이해하는 방식 그 자체일지도 모른다.</p>
+    </div>
+    <div class="tri">
+      <div class="rv"><b>Already seen</b><span>우리는 처음 보는 것을 이미 알고 있다고 생각한다.</span></div>
+      <div class="rv"><b>Blind Spot</b><span>그래서 보고 있으면서도 보지 못한다.</span></div>
+      <div class="rv"><b>Misreading</b><span>우리가 본 것보다 보지 못한 것에서 시작된다.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.works{padding:clamp(64px,10vw,140px) 0;border-top:1px solid var(--line)}
+.wl{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--dim)}
+.wl a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:center;gap:20px;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--dim);transition:padding .4s}
+.wl .y{font-size:14px;color:var(--mute)}
+.wl .t{font-weight:900;font-size:clamp(28px,5vw,68px);line-height:1;letter-spacing:-.02em;color:var(--dim);transition:color .3s}
+.wl .k{font-size:14px;color:var(--mute)}
+.wl a:hover .t,.wl a:focus-visible .t{color:var(--ink)}
+.wl a:hover{padding-left:12px}
+.peek{position:fixed;z-index:5;width:300px;aspect-ratio:4/5;background:#000 center/cover;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .3s}
+.peek.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(max-width:720px){.wl a{grid-template-columns:56px minmax(0,1fr)}.wl .k{grid-column:2}.wl .t{color:var(--ink)}.peek{display:none}}
+</style>
+<section class="works" id="works">
+  <div class="wrap">
+    <h2 class="big rv">WORKS</h2>
+    <div class="wl" id="wl"></div>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+</section>
+
+<style>
+.dir{padding:clamp(64px,10vw,140px) 0;border-top:1px solid var(--line)}
+.dir .g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(40px,6vw,80px)}
+.dir img{width:100%;max-width:360px;filter:grayscale(1)}
+.dir .nm{font-weight:900;font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0 0 8px}
+.dir .rl{color:var(--mute);margin:0 0 36px}
+.dir ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--dim)}
+.dir li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+@media(max-width:720px){.dir .g{grid-template-columns:1fr}}
+</style>
+<section class="dir" id="director">
+  <div class="wrap">
+    <h2 class="big rv">DIRECTOR</h2>
+    <div class="g">
+      <img class="rv" src="img/director.jpg" alt="예술감독 김정훈 프로필 사진">
+      <div>
+        <p class="nm rv">김정훈</p>
+        <p class="rl rv">Artistic Director · Choreographer</p>
+        <ul id="bio"></ul>
       </div>
     </div>
   </div>
-  <div class="wrap">
-    <div class="tri">
-      <div><b>Already seen</b><span>우리는 처음 보는 것을 이미 알고 있다고 생각한다.</span></div>
-      <div><b>Blind Spot</b><span>그래서 보고 있으면서도 보지 못한다.</span></div>
-      <div><b>Misreading</b><span>우리가 본 것보다 보지 못한 것에서 시작된다.</span></div>
-    </div>
-    <div class="pics">
-      <div style="background-image:url(img/misreading.jpg)" role="img" aria-label="공연 장면"></div>
-      <div style="background-image:url(img/misreading2.jpg)" role="img" aria-label="공연 장면"></div>
-      <div style="background-image:url(img/misreading3.jpg)" role="img" aria-label="공연 장면"></div>
-    </div>
-  </div>
 </section>
 
 <style>
-.wg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:40px}
-.w{position:relative;overflow:hidden;background:#000;aspect-ratio:4/5;grid-column:span 2;display:block}
-.w.big{grid-column:span 3;aspect-ratio:5/4}
-.w .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s ease,opacity .6s;opacity:.7}
-.w:hover .im{transform:scale(1.04);opacity:.9}
-.w .cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,2vw,28px);background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,0))}
-.w h3{margin:0;font-weight:900;font-size:clamp(22px,2.4vw,34px);line-height:1.1;color:#fff}
-.w .cap span{font-size:14px;color:#bdbdb8}
-.w.type{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;background:#141413}
-.w.type h3{font-size:clamp(32px,4vw,56px)}.w.type em{font-style:normal;color:var(--red)}
-.tl{margin-top:56px;border-top:1px solid var(--ink)}
-.tl div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.tl b{font-weight:900;font-size:20px}.tl span{font-size:18px;font-weight:500}.tl i{font-style:normal;font-size:14px;color:var(--red)}
-@media(max-width:820px){.w,.w.big{grid-column:span 6;aspect-ratio:4/3}.tl div{grid-template-columns:72px minmax(0,1fr)}.tl i{grid-column:2}}
-</style>
-<section class="sec" id="works">
-  <div class="wrap">
-    <h2>작품</h2><p class="lab">Repertoire</p>
-    <div class="wg" id="wg"></div>
-    <div class="tl" id="tl"></div>
-  </div>
-</section>
-
-<style>
-.dir{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-bottom:1px solid var(--line)}
-.dir .ph{background:#1a1a19;display:flex;align-items:center;justify-content:center;padding:clamp(40px,6vw,96px)}
-.dir .ph img{width:min(100%,300px);filter:grayscale(1) contrast(1.05);box-shadow:0 30px 60px rgba(0,0,0,.6)}
-.dir .txt{padding:clamp(48px,7vw,110px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:32px}
-.dir .nm{font-weight:900;font-size:clamp(40px,5vw,64px);line-height:1.05;margin:0}
-.dir .nm small{display:block;font-weight:300;font-size:18px;color:var(--mute);margin-top:10px}
-.dir ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.dir li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
-.dir li b{font-weight:700}
-@media(max-width:820px){.dir{grid-template-columns:1fr}}
-</style>
-<section class="dir" id="director">
-  <div class="ph"><img src="img/director.jpg" alt="예술감독 김정훈 프로필 사진"></div>
-  <div class="txt">
-    <h2 class="nm">김정훈<small>예술감독 · 안무가 / Kim Jung Hoon</small></h2>
-    <ul id="bio"></ul>
-  </div>
-</section>
-
-<style>
-.about blockquote{margin:0;font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(26px,3.4vw,44px);line-height:1.45}
-.about blockquote span{display:block;font-family:'Noto Sans KR',sans-serif;font-weight:300;font-size:clamp(16px,1.4vw,18px);color:var(--mute);margin-top:20px}
-.about p{color:#cfcfcb;margin:40px 0 0;max-width:40em}
-</style>
-<section class="sec about" id="about">
-  <div class="wrap split">
-    <div><h2>소개</h2><p class="lab">About</p></div>
-    <div>
-      <blockquote>One begins.<br>Together, we WAVE.<span>한 사람의 움직임에서 시작해, 함께 만드는 물결로.</span></blockquote>
-      <p>김정훈 컨템포러리 웨이브(JH C-Wave)는 안무가 김정훈이 이끄는 현대무용단입니다. 〈칸〉(2019)부터 〈오독 Misreading〉(2026)까지, 보는 것과 읽는 것, 몸이 견디는 무게를 묻는 작업을 이어오고 있습니다.</p>
-    </div>
-  </div>
-</section>
-
-<style>
-.contact{background:var(--paper);color:#0a0a0a;padding-block:clamp(64px,9vw,140px)}
-.contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
-.contact h2{font-size:clamp(48px,8vw,112px);line-height:.95}
-.contact dl{margin:0;border-top:2px solid #0a0a0a}
-.contact dl div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid #bdbdb8}
-.contact dt{font-weight:700}.contact dd{margin:0}
-.contact a{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:820px){.contact .g{grid-template-columns:1fr}}
-footer{padding:56px 0 40px;font-size:14px;color:var(--mute)}
-footer .lg{width:min(240px,60vw);height:auto;margin-bottom:32px;flex:none}
+.contact{padding:clamp(80px,12vw,180px) 0 clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-top:clamp(40px,6vw,72px)}
+.contact dl{margin:0;border-top:1px solid var(--dim)}
+.contact dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--dim)}
+.contact dt{color:var(--mute)}.contact dd{margin:0;font-weight:500}
+.contact a{border-bottom:1px solid var(--mute)}
+.contact .lg{width:min(280px,70vw)}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:720px){.contact .g{grid-template-columns:1fr}}
 </style>
 <section class="contact" id="contact">
-  <div class="wrap g">
-    <h2>Contact</h2>
-    <dl>
-      <div><dt>인스타그램</dt><dd><a href="https://www.instagram.com/jh_c_wave/">@jh_c_wave</a></dd></div>
-      <div><dt>예술감독</dt><dd><a href="https://www.instagram.com/junghoon__kim_/">@junghoon__kim_</a></dd></div>
-      <div><dt>공연·협업</dt><dd>인스타그램 DM으로 문의해 주세요</dd></div>
-    </dl>
+  <div class="wrap">
+    <h2 class="big rv">CONTACT</h2>
+    <div class="g">
+      <img class="lg rv" src="img/logo-full.png" alt="JHC WAVE — Kim Jung Hoon Contemporary Wave">
+      <dl class="rv">
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jh_c_wave/">@jh_c_wave</a></dd></div>
+        <div><dt>Director</dt><dd><a href="https://www.instagram.com/junghoon__kim_/">@junghoon__kim_</a></dd></div>
+        <div><dt>공연 · 협업</dt><dd>인스타그램 DM으로 문의해 주세요</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
+</main>
 <footer>
-  <div class="wrap"><img class="lg" src="img/logo-full.png" alt="JHC WAVE — Kim Jung Hoon Contemporary Wave"></div>
-  <div class="wrap"><span>© 2026 김정훈 컨템포러리 웨이브 · JH C-Wave</span><span>One begins. Together, we WAVE.</span></div>
+  <div class="wrap"><span>© 2026 김정훈 컨템포러리 웨이브 · JH C-Wave. All rights reserved.</span><span>One begins. Together, we WAVE.</span></div>
 </footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const works=[
-  {t:'오독 Misreading',y:'2026',img:'misreading.jpg',big:1},
-  {t:'MODEL HOUSE',y:'2025 · 모델하우스',img:'floor.jpg',big:1},
-  {t:'You Are Not Alone',y:'2024',img:'spot.jpg'},
-  {t:'WEIGHT OF TEARS',y:'2020 · 눈물의 무게',img:'ensemble.jpg'},
-  {t:'KHAN',y:'2019 · 칸',img:'khan.jpg'}
-];
-$('wg').innerHTML=works.map(w=>`<a class="w${w.big?' big':''}" href="#works"><div class="im" style="background-image:url(img/${w.img})"></div><div class="cap"><h3>${w.t}</h3><span>${w.y}</span></div></a>`).join('');
-$('tl').innerHTML=[['2026','〈오독 Misreading〉','대한민국무용대상 결선진출'],['2025','〈모델하우스〉',''],['2025','〈Make 13〉',''],['2024','〈You Are Not Alone〉',''],['2020','〈눈물의 무게〉',''],['2019','〈칸〉','']].map(([y,t,n])=>`<div><b>${y}</b><span>${t}</span><i>${n}</i></div>`).join('');
-$('bio').innerHTML=['중앙대학교 무용학과 겸임교수','김정훈 컨템포러리 웨이브(JH C-Wave) Artistic Director','<b>제46회 서울무용제</b> 대상 · 안무상 · 올해의 춤 작가상 수상','<b>2023</b> 오늘의 젊은 예술가상 수상','<b>제39회 대한민국 예술문화대상</b> 신인예술상 수상'].map(t=>`<li>${t}</li>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const pics=['misreading.jpg','misreading3.jpg','floor.jpg','misreading2.jpg'];
+$('slides').innerHTML=pics.map(p=>`<div class="sl" style="background-image:url(img/${p})"></div>`).join('');
+const sl=[...document.querySelectorAll('.sl')];let i=0;
+sl[0].classList.add('on');
+const tick=setInterval(()=>{if(reduce)return;sl[i].classList.remove('on');i=(i+1)%sl.length;void sl[i].offsetWidth;sl[i].classList.add('on')},7000);
+fetch('media/hero.mp4',{method:'HEAD'}).then(r=>{
+  if(!r.ok)return;
+  clearInterval(tick);
+  const v=document.createElement('video');
+  Object.assign(v,{src:'media/hero.mp4',muted:true,loop:true,playsInline:true,autoplay:!reduce,poster:'img/misreading.jpg'});
+  v.setAttribute('aria-hidden','true');
+  $('slides').replaceChildren(v);
+}).catch(()=>{});
+
+const burger=$('burger');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$('nav').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$(x.getAttribute('aria-controls')).hidden=!on})}));
+
+const works=[['2026','오독 Misreading','대한민국무용대상 결선진출','misreading3.jpg'],['2025','모델하우스 MODEL HOUSE','','floor.jpg'],['2025','Make 13','',''],['2024','You Are Not Alone','','spot.jpg'],['2020','눈물의 무게 WEIGHT OF TEARS','','ensemble.jpg'],['2019','칸 KHAN','','khan.jpg']];
+$('wl').innerHTML=works.map(([y,t,k,im])=>`<a href="#works" data-im="${im}"><span class="y">${y}</span><span class="t">${t}</span><span class="k">${k}</span></a>`).join('');
+const peek=$('peek');
+$('wl').addEventListener('pointermove',e=>{const a=e.target.closest('a');if(!a||!a.dataset.im){peek.classList.remove('show');return}peek.style.backgroundImage=`url(img/${a.dataset.im})`;peek.style.left=e.clientX+'px';peek.style.top=e.clientY+'px';peek.classList.add('show')});
+$('wl').addEventListener('pointerleave',()=>peek.classList.remove('show'));
+
+$('bio').innerHTML=['중앙대학교 무용학과 겸임교수','김정훈 컨템포러리 웨이브(JH C-Wave) Artistic Director','제46회 서울무용제 대상 · 안무상 · 올해의 춤 작가상 수상','2023 오늘의 젊은 예술가상 수상','제39회 대한민국 예술문화대상 신인예술상 수상'].map(t=>`<li class="rv">${t}</li>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -18% 0px'});
+document.querySelectorAll('.rv:not(.on)').forEach(el=>io.observe(el));
 }
 </script>
 </body>
